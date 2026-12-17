@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Right to be Forgotten · Principle Journey (local rebuild)</title>
+  <meta name="description" content="How courts worldwide have adopted, partially adopted or rejected the right to be forgotten: 32 cases from 18 countries, 2014–2020.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="topbar">Local rebuild · content © Columbia Global Freedom of Expression</div>
+    <div class="masthead">
+      <a class="wordmark" href="https://globalfreedomofexpression.columbia.edu/">
+        <span class="wordmark-main">Global Freedom of Expression</span>
+        <span class="wordmark-sub">Columbia University</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="https://globalfreedomofexpression.columbia.edu/about/">About</a></li>
+          <li><a href="https://globalfreedomofexpression.columbia.edu/cases/">Case Law</a></li>
+          <li><a href="https://globalfreedomofexpression.columbia.edu/law-standards/">Law &amp; Standards</a></li>
+          <li><a href="https://globalfreedomofexpression.columbia.edu/protest-monitor/">Protest Monitor</a></li>
+          <li><a href="https://globalfreedomofexpression.columbia.edu/publications/">Publications</a></li>
+          <li><a href="https://globalfreedomofexpression.columbia.edu/updates/">Updates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="journey">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Journey overview">
+      <div class="tile">
+        <p class="tile-kicker">Principle Journey</p>
+        <h1 class="tile-title">Right to be Forgotten</h1>
+      </div>
+      <h2 class="label center">Journey overview</h2>
+      <dl class="overview">
+        <div><dt>Cases</dt><dd id="stat-cases">–</dd></div>
+        <div><dt>Countries</dt><dd id="stat-countries">–</dd></div>
+      </dl>
+      <details class="summary-toggle">
+        <summary>Principle summary</summary>
+        <p id="summary-short"></p>
+      </details>
+    </aside>
+
+    <div class="main-col">
+      <section class="intro" aria-labelledby="intro-h">
+        <h2 id="intro-h" class="visually-hidden">Principle summary</h2>
+        <p id="summary-text"></p>
+        <a class="chevron" href="#status-h" aria-label="Jump to principle status">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor"/><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </section>
+
+      <section class="status" aria-labelledby="status-h">
+        <div class="section-head">
+          <h2 id="status-h" class="section-title">Principle status</h2>
+          <button class="link-btn" id="toggle-table" aria-controls="case-table-wrap" aria-expanded="false">View as table</button>
+        </div>
+
+        <div class="status-grid" role="group" aria-label="Timeline of cases by principle status. Use arrow keys to move between cases.">
+          <div class="status-cols" aria-hidden="true">
+            <span>Timeline</span><span>Adopted</span><span>Partially adopted</span><span>Rejected</span>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <div class="legend" aria-label="Legend">
+          <div class="legend-decision">
+            <span class="legend-h">Decision</span>
+            <span class="dot dot-decision" aria-hidden="true"></span>
+            <span class="legend-note">no remedy ordered</span>
+          </div>
+          <table class="legend-matrix">
+            <caption class="legend-h">Remedy</caption>
+            <thead>
+              <tr><th scope="col" class="legend-h">Liability</th><th scope="col">De-index</th><th scope="col">Anonymize</th><th scope="col">Delete</th><th scope="col">Other remedy</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Search engine</th>
+                <td><span class="dot r-deindex l-search"></span></td><td><span class="dot r-anonymize l-search"></span></td><td><span class="dot r-delete l-search"></span></td><td><span class="dot r-other l-search"></span></td></tr>
+              <tr><th scope="row">Publisher</th>
+                <td><span class="dot r-deindex l-publisher"></span></td><td><span class="dot r-anonymize l-publisher"></span></td><td><span class="dot r-delete l-publisher"></span></td><td><span class="dot r-other l-publisher"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="case-table-wrap" class="table-wrap" hidden>
+          <table class="case-table">
+            <caption>All 32 cases, in date order. Source: Columbia Global Freedom of Expression.</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Case</th><th scope="col">Country</th><th scope="col">Status</th><th scope="col">Remedy</th><th scope="col">Liability</th><th scope="col">Claim</th><th scope="col">Justification</th></tr></thead>
+            <tbody id="case-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- In focus -->
+    <aside class="focus-col" aria-labelledby="focus-h">
+      <h2 id="focus-h" class="label">In focus</h2>
+      <article class="focus-card" id="focus" aria-live="polite"></article>
+    </aside>
+  </main>
+
+  <section class="regional" aria-labelledby="regional-h">
+    <div class="wrap">
+      <h2 id="regional-h" class="section-title center">Regional overview</h2>
+      <ul class="outcome-legend">
+        <li><span class="sw sw-expands"></span>Expands expression</li>
+        <li><span class="sw sw-mixed"></span>Mixed outcome</li>
+        <li><span class="sw sw-contracts"></span>Contracts expression</li>
+      </ul>
+      <ol class="regions" id="regions"></ol>
+      <p class="note">Bars show each region’s share of cases by outcome. Dots are cases in date order; select one to bring it into focus.</p>
+    </div>
+  </section>
+
+  <section class="instruments wrap" aria-labelledby="instr-h">
+    <div class="instr-head">
+      <h2 id="instr-h" class="section-title">Most cited instruments</h2>
+      <span class="section-title" aria-hidden="true">Times referenced</span>
+    </div>
+    <ol class="instr-list" id="instruments"></ol>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Global Freedom of Expression</strong><br>Columbia University · 91 Claremont Ave, Suite 523 · New York, NY 10027</p>
+      <p class="source">Data: <a id="source-link" href="#">Columbia Global Freedom of Expression</a>. Extracted <time id="extracted"></time>. Remedy and liability markers are read from the original visual encoding and should be treated as indicative.</p>
+    </div>
+  </footer>
+
+  <script src="data/cases.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
