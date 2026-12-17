@@ -83,7 +83,10 @@ a { color: var(--color-accent); }
 /* ==========================================================================
    Header / footer
    ========================================================================== */
-.topbar { background: #000; color: var(--white); font-size: var(--text-xs); padding: 4px var(--s-5); }
+.topbar { background: #000; color: var(--white); font-size: var(--text-xs); padding: var(--s-2) var(--s-5); }
+.topbar p { max-width: 1120px; margin: 0 auto; }
+.topbar a { color: var(--white); font-weight: 600; white-space: nowrap; }
+.topbar a:focus-visible { outline-color: var(--white); }
 .masthead { max-width: 1120px; margin: 0 auto; padding: var(--s-5) var(--s-5) 0; }
 .wordmark { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--navy-800); font-family: var(--font-read); line-height: 1.1; }
 .wordmark-main { font-size: 1.6rem; }
