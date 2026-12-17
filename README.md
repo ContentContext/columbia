@@ -38,14 +38,28 @@ Extracted on 17 Dec 2026 from the rendered original (the In Focus panel and the 
 - The "most cited instruments" links point where the original points, even where that looks wrong.
 - **Countries = 18** excludes supranational courts (CJEU, ECtHR), matching the original count.
 
+## Intro
+
+A port of the original plugin's Background component (`columbia-case-viz`):
+
+- The big green and mint rings are the first case's dot drawn as an "intro" dot (no white border, translucent
+  highlight circle), in a fixed layer scaled to `innerWidth / 60`. As you scroll through the intro, it shrinks
+  back to dot size and disappears.
+- The other 31 cases are 45px child dots, placed at random in alternating left and right fifths of the page,
+  at a random scale (0.5–1) and parallax offset. They drift up and fade as you scroll.
+- All dots use the original SVG and colours (green `#6ce49c`, orange `#ffa800`, dark blue `#112378`,
+  blue `#6ca0e4`, grey `#445264`).
+
 ## How the timeline works
 
 Like the original, Principle Status is scroll-driven. The section is tall, and its panel stays pinned while
 you scroll. Every 160px of scroll moves one case forward in date order:
 
 - dots appear as their date is reached; earlier dots fade back, and the current one glows
-- the left timeline (axis, year labels and per-case ticks) grows with the dots instead of being drawn up front
-- the track is stretched to 240px per year and scrolls so the current case sits mid-chart
+- the left overview timeline is pinned to the chart and spans it top to bottom, one segment per year;
+  each segment fills downwards as the scroll passes through that year, and its label and case ticks
+  appear as they are reached (the current case's tick turns black)
+- the dot track is stretched to 240px per year and scrolls so the current case sits mid-chart
 - In Focus shows the current case; its colour follows the remedy, as in the original
 
 Below 1000px wide, the chart is drawn whole and static. Tapping a dot shows it In Focus.

@@ -20,6 +20,13 @@
   const SUPRANATIONAL = /\((CJEU|ECtHR)\)/;
   const YEAR_START = 2014, YEAR_END = 2021; // axis covers 2014–2020
 
+  // The original plugin's dot graphic (columbia-case-viz). Pattern classes
+  // toggle which parts show: solid = ring, dashed = stripes, full = filled.
+  const DOT_SVG = '<svg viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg"><circle class="border" cx="22.5" cy="22.5" r="22.5" fill="white"></circle><circle class="circle-fill" cx="22.5001" cy="22.4999" r="19.2857" fill="#000D74"></circle><circle class="highlight-circle" cx="22.5001" cy="22.4999" r="16" style="fill: #fff;fill-opacity: 0.7;"></circle><circle class="solid-circle" cx="22.5001" cy="22.4999" r="13" fill="#fff" style="fill: #fff;"></circle><g class="stripes"><rect x="38.4102" y="11.1356" width="6.42857" height="38.5714" transform="rotate(45 38.4102 11.1356)" fill="white"></rect><rect x="29.3186" y="2.04419" width="6.42857" height="38.5714" transform="rotate(45 29.3186 2.04419)" fill="white"></rect></g></svg>';
+  const COLOR = { deindex: "green", anonymize: "dark-blue", delete: "orange", other: "blue" };
+  const dotColor = c => COLOR[c.remedy] ?? "gray";
+  const dotPattern = c => !c.remedy ? "full" : c.liability === "publisher" ? "dashed" : "solid";
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const el = (tag, attrs = {}, ...kids) => {
@@ -39,7 +46,11 @@
   const fmtDate = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
   const dateOf = c => new Date(c.date + "T00:00:00Z");
   const regionName = id => regions.find(r => r.id === id)?.name ?? id;
-  const dotClass = c => c.remedy ? `dot r-${c.remedy} l-${c.liability}` : "dot dot-decision";
+  const dotGraphic = (c, ...mods) => {
+    const n = el("span", { class: ["dg", `dg--${dotColor(c)}`, `dg--${dotPattern(c)}`, ...mods.map(m => `dg--${m}`)].join(" ") });
+    n.innerHTML = DOT_SVG;
+    return n;
+  };
   const remedyText = c => c.remedy ? `${REMEDY_LABEL[c.remedy]} · ${LIAB_LABEL[c.liability]}` : "Decision";
   const ariaFor = c => `${c.title}, ${fmtDate.format(dateOf(c))}. ${STATUS_LABEL[c.status]}. ${remedyText(c)}.`;
 
@@ -72,10 +83,7 @@
       el("li", {}, el("a", { href: i.url, text: i.name }), el("span", { class: "instr-count", text: i.count, "aria-label": `${i.count} references` }))
     ));
 
-    // decorative dots scattered around the intro rings, as in the original
-    const spots = [[8, 22], [14, 48], [88, 12], [93, 40], [82, 58], [70, 8], [5, 70], [96, 66], [76, 30], [20, 6]];
-    $("#ring-dots").append(...spots.map(([x, yy], i) =>
-      el("span", { class: `${dotClass(cases[(i * 7) % N])} ring-dot`, style: `left:${x}%; top:${yy}%; animation-delay:${i * 120}ms` })));
+    $$("[data-svg]").forEach(n => { n.innerHTML = DOT_SVG; });
   }
 
   /* ---------- timeline geometry ---------- */
@@ -84,7 +92,7 @@
   function layout() {
     state.scrolly = !mqStatic.matches;
     state.yearH = state.scrolly ? 240 : 110;
-    state.dotPx = state.scrolly ? 26 : 22;
+    state.dotPx = state.scrolly ? 32 : 26;
     const span = Date.UTC(YEAR_END, 0, 1) - Date.UTC(YEAR_START, 0, 1);
     const top = state.dotPx;
     const yOfT = t => top + (YEAR_END - YEAR_START) * state.yearH * (t - Date.UTC(YEAR_START, 0, 1)) / span;
@@ -104,25 +112,28 @@
   }
 
   function renderTimeline() {
-    const tl = $("#timeline");
+    const chart = $("#chart"), tl = $("#timeline");
     tl.replaceChildren();
     tl.style.height = `${state.trackH}px`;
 
-    // column lines live on the fixed chart frame; everything time-based lives on the moving track
-    const chart = $("#chart");
-    $$(".col-line", chart).forEach(n => n.remove());
+    // fixed frame: column lines + the overview timeline (spans the chart top to bottom)
+    $$(".col-line, .overview-tl", chart).forEach(n => n.remove());
     STATUS.forEach((_, i) => chart.prepend(el("span", { class: "col-line", style: `left:${colLeft(i)}` })));
-    tl.append(el("span", { class: "axis" }, el("span", { class: "axis-fill", id: "axis-fill" })));
-
+    const ov = el("div", { class: "overview-tl", id: "overview-tl" });
     for (let y = YEAR_START; y < YEAR_END; y++) {
-      tl.append(el("span", { class: "year", "data-year": y, style: `top:${state.yOfT(Date.UTC(y, 0, 1))}px`, text: y }));
+      ov.append(el("div", { class: "seg", "data-year": y },
+        el("span", { class: "seg-label", text: y }),
+        el("span", { class: "seg-line" }, el("span", { class: "seg-fill" }))));
     }
+    cases.forEach((c, idx) => ov.append(el("span", { class: "tick", "data-idx": idx, style: `top:${ovPct(dateOf(c).getTime())}%` })));
+    chart.prepend(ov);
+
+    // moving track: the dots
     cases.forEach((c, idx) => {
       const col = STATUS.indexOf(c.status);
-      tl.append(el("span", { class: "tick", "data-idx": idx, style: `top:${state.y[idx]}px` }));
       tl.append(el("button", {
         type: "button",
-        class: `case-dot ${dotClass(c)}`,
+        class: `case-dot c--${dotColor(c)}`,
         "data-idx": idx,
         "aria-label": ariaFor(c),
         "aria-pressed": "false",
@@ -130,9 +141,13 @@
         style: `left:${colLeft(col)}; top:${state.y[idx]}px`,
         onclick: () => goTo(idx),
         onkeydown: onDotKey
-      }));
+      }, dotGraphic(c, "viz")));
     });
   }
+
+  // overview timeline: position of a date as % of the chart height
+  const T0 = Date.UTC(YEAR_START, 0, 1), T1 = Date.UTC(YEAR_END, 0, 1);
+  const ovPct = t => 100 * (t - T0) / (T1 - T0);
 
   /* ---------- scroll engine ---------- */
   function sizeSection() {
@@ -159,7 +174,6 @@
     const cursorY = state.scrolly ? state.y[i0] + (state.y[i1] - state.y[i0]) * (f - i0) : state.trackH;
     const active = state.scrolly ? Math.round(f) : state.active < 0 ? 0 : state.active;
     const revealTo = state.scrolly ? active : N - 1;
-    const yearRevealY = state.scrolly ? Math.max(cursorY, state.y[active]) : state.trackH;
 
     // move the track so the cursor sits halfway down the chart
     if (state.scrolly) {
@@ -170,19 +184,23 @@
       $("#timeline").style.transform = "";
     }
 
-    // the axis grows with time instead of being drawn all at once
-    $("#axis-fill").style.height = `${state.scrolly ? yearRevealY : state.trackH}px`;
+    // overview timeline fills top-to-bottom with the time cursor
+    const ts = cases.map(c => dateOf(c).getTime());
+    const cursorT = state.scrolly ? ts[i0] + (ts[i1] - ts[i0]) * (f - i0) : T1;
+    $$("#overview-tl .seg").forEach(seg => {
+      const y = +seg.dataset.year;
+      const a = Date.UTC(y, 0, 1), b = Date.UTC(y + 1, 0, 1);
+      const p = clamp((cursorT - a) / (b - a), 0, 1);
+      seg.style.setProperty("--fill", p);
+      seg.classList.toggle("is-in", cursorT >= a);
+      seg.classList.toggle("is-active", String(y) === cases[active].date.slice(0, 4));
+    });
 
-    $$(".case-dot, .tick").forEach(n => {
+    $$(".case-dot").forEach(n => {
       const i = +n.dataset.idx;
       n.classList.toggle("is-in", i <= revealTo);
-      n.classList.toggle("is-past", i < active);
     });
-    const activeYear = cases[active].date.slice(0, 4);
-    $$(".year").forEach(n => {
-      n.classList.toggle("is-in", parseFloat(n.style.top) <= yearRevealY + 1);
-      n.classList.toggle("is-active", n.dataset.year === activeYear);
-    });
+    $$("#overview-tl .tick").forEach(n => n.classList.toggle("is-in", +n.dataset.idx <= revealTo));
 
     if (active !== state.active) setActive(active);
   }
@@ -264,8 +282,45 @@
         el("div", { class: "bar", role: "img", "aria-label": `${r.name}: ${r.outcomes.expands} expands, ${r.outcomes.mixed} mixed, ${r.outcomes.contracts} contracts expression` },
           seg("contracts", "Contracts expression"), seg("mixed", "Mixed outcome"), seg("expands", "Expands expression")),
         el("div", { class: "region-dots", role: "img", "aria-label": `${rc.length} cases` },
-          rc.map(c => el("span", { class: dotClass(c), title: c.title })))
+          rc.map(c => el("span", { class: "region-dot", title: c.title }, dotGraphic(c))))
       ));
+    });
+  }
+
+  /* ---------- intro background (port of the original's Background component) ---------- */
+  const intro = { children: [] };
+  const setHeaderH = () => document.documentElement.style.setProperty("--header-h", `${$(".site-header").offsetHeight}px`);
+  function renderIntroBg() {
+    setHeaderH();
+    const parent = cases.find(c => c.id === "google-spain") ?? cases[0];
+    $("#parent-dot").append(dotGraphic(parent, "intro"));
+
+    const box = $("#child-dots");
+    const w = box.clientWidth, h = innerHeight;
+    let side = "left";
+    intro.children = cases.filter(c => c !== parent).map(c => {
+      const band = w / 5;
+      const x = (side === "left" ? 0 : w - band - 50) + band * Math.random();
+      const y = h * Math.random();
+      const scale = Math.max(Math.random(), 0.5);
+      const offset = Math.random() * h / 2;
+      side = side === "left" ? "right" : "left";
+      const n = el("div", { class: "child-dot" }, dotGraphic(c));
+      box.append(n);
+      return { n, x, y, scale, offset };
+    });
+  }
+  function renderIntroScroll() {
+    const h = $(".intro").offsetHeight || 600;
+    const v = Math.max(1 - scrollY / h, 0);
+    const b = innerWidth > 1024 ? innerWidth / 60 : innerWidth / 30;
+    const scale = clamp(v * b, 1, 30);
+    const p = $("#parent-dot");
+    p.style.transform = `scale(${scale})`;
+    p.style.opacity = scale > 1 ? 1 : 0;
+    $("#child-dots").style.opacity = v;
+    intro.children.forEach(d => {
+      d.n.style.transform = `translate(${d.x}px, ${d.y + (1 - v) * -d.offset}px) scale(${d.scale})`;
     });
   }
 
@@ -274,7 +329,7 @@
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => { ticking = false; render(); });
+    requestAnimationFrame(() => { ticking = false; render(); renderIntroScroll(); });
   };
 
   function rebuild() {
@@ -291,9 +346,11 @@
 
   renderStatic();
   renderRegions();
+  renderIntroBg();
+  renderIntroScroll();
   rebuild();
   addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
+  addEventListener("resize", () => { setHeaderH(); onScroll(); });
   mqStatic.addEventListener("change", rebuild);
 
   // deep link: ?case=<id> jumps straight to that point in the journey

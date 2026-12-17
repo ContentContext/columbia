@@ -53,7 +53,10 @@
       </details>
     </aside>
 
-    <div class="rings" aria-hidden="true"><div class="ring-dots" id="ring-dots"></div></div>
+    <!-- Intro background, as in the original: the first case's dot scaled up to
+         form the rings (shrinks on scroll), plus the other cases as drifting dots -->
+    <div class="intro-bg" aria-hidden="true"><div class="parent-dot"><div class="parent-dot-inner" id="parent-dot"></div></div></div>
+    <div class="child-dots" id="child-dots" aria-hidden="true"></div>
 
     <div class="main-col">
       <section class="intro" aria-labelledby="intro-h">
@@ -79,7 +82,7 @@
           <div class="legend" aria-label="Legend">
             <div class="legend-decision">
               <span class="legend-h">Decision</span>
-              <span class="dot dot-decision" aria-hidden="true"></span>
+              <span class="dg dg--gray dg--full" data-svg aria-hidden="true"></span>
             </div>
             <table class="legend-matrix">
               <caption class="legend-h">Remedy</caption>
@@ -88,9 +91,9 @@
               </thead>
               <tbody>
                 <tr><th scope="row">Search engine</th>
-                  <td><span class="dot r-deindex l-search"></span></td><td><span class="dot r-anonymize l-search"></span></td><td><span class="dot r-delete l-search"></span></td><td><span class="dot r-other l-search"></span></td></tr>
+                  <td><span class="dg dg--green dg--solid" data-svg></span></td><td><span class="dg dg--dark-blue dg--solid" data-svg></span></td><td><span class="dg dg--orange dg--solid" data-svg></span></td><td><span class="dg dg--blue dg--solid" data-svg></span></td></tr>
                 <tr><th scope="row">Publisher</th>
-                  <td><span class="dot r-deindex l-publisher"></span></td><td><span class="dot r-anonymize l-publisher"></span></td><td><span class="dot r-delete l-publisher"></span></td><td><span class="dot r-other l-publisher"></span></td></tr>
+                  <td><span class="dg dg--green dg--dashed" data-svg></span></td><td><span class="dg dg--dark-blue dg--dashed" data-svg></span></td><td><span class="dg dg--orange dg--dashed" data-svg></span></td><td><span class="dg dg--blue dg--dashed" data-svg></span></td></tr>
               </tbody>
             </table>
           </div>
