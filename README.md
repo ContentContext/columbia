@@ -38,15 +38,23 @@ Extracted on 17 Dec 2026 from the rendered original (the In Focus panel and the 
 - The "most cited instruments" links point where the original points, even where that looks wrong.
 - **Countries = 18** excludes supranational courts (CJEU, ECtHR), matching the original count.
 
-## Changes from the original
+## How the timeline works
 
-- Every dot is a labelled `<button>`. Arrow keys, Home and End move through cases.
-- "View as table" alternative for the chart.
-- Regional dots are clickable and bring the case into focus.
-- Previous / Next buttons on the focus card.
+Like the original, Principle Status is scroll-driven. The section is tall, and its panel stays pinned while
+you scroll. Every 160px of scroll moves one case forward in date order:
+
+- dots appear as their date is reached; earlier dots fade back, and the current one glows
+- the left timeline (axis, year labels and per-case ticks) grows with the dots instead of being drawn up front
+- the track is stretched to 240px per year and scrolls so the current case sits mid-chart
+- In Focus shows the current case; its colour follows the remedy, as in the original
+
+Below 1000px wide, the chart is drawn whole and static. Tapping a dot shows it In Focus.
+
+## Small additions
+
+- Dots are labelled buttons. Click one to scroll to it; arrow keys, Home and End step through the cases.
 - `?case=<id>` deep links (e.g. `?case=google-v-cnil`).
-- Overlapping dots are spread sideways (beeswarm) instead of stacking on top of each other.
-- Respects `prefers-reduced-motion`.
+- `prefers-reduced-motion` turns off animation.
 - The Columbia logo is replaced with a text wordmark.
 
 Content © Columbia Global Freedom of Expression.
