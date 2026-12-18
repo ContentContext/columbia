@@ -140,7 +140,7 @@ a { color: var(--color-accent); }
 .summary-toggle summary::-webkit-details-marker { display: none; }
 .summary-toggle summary::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid var(--color-rule); border-bottom: 1.5px solid var(--color-rule); transform: rotate(45deg); transition: transform var(--dur-fast) var(--ease-out); margin-top: 3px; }
 .summary-toggle[open] summary::after { transform: rotate(-135deg); }
-.summary-toggle p { font-family: var(--font-read); font-size: var(--text-sm); color: var(--navy-800); }
+.summary-toggle p { font-family: var(--font-read); font-size: var(--text-sm); line-height: 1.6; color: var(--navy-800); background: var(--white); padding: var(--s-3) var(--s-4); margin: var(--s-3) 0 0; position: relative; z-index: 1; }
 
 /* Intro */
 .intro { text-align: center; min-height: calc(100vh - var(--header-h, 210px)); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: var(--s-5) 0; }
